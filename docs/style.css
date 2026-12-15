@@ -1,0 +1,126 @@
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --navy:#04204d; --blue:#0a4aa8; --glow:#45c4ff; --ice:#eaf3fc; --silver:#d3dbe6; --ink:#12294a; --link:#0b57b8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+h3{font-size:1.25rem;line-height:1.3}
+a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:#fff;padding:.6rem 1rem;z-index:9}
+.skip:focus{left:1rem;top:1rem}
+.preview-note{background:#ffe9a8;color:#3d2f00;padding:.6rem 1.25rem;text-align:center;font-size:.95rem}
+
+/* top */
+.hero{background:linear-gradient(170deg,var(--navy),var(--blue));color:#fff;padding-bottom:4.5rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem}
+.brand{display:flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.brand b{color:var(--glow);font-weight:inherit}
+.bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem}
+.bar nav a{color:#fff;text-decoration:none;padding-block:.35rem}
+.bar nav a:hover{text-decoration:underline}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem;align-items:center;padding-top:2.5rem}
+h1{font-size:clamp(2.6rem,5vw,4.1rem)}
+.lead{font-size:1.2rem;margin:1.4rem 0 1.9rem;color:#dcebfd;max-width:34em}
+.button{display:inline-block;background:#fff;color:var(--navy);font-weight:700;font-size:1.1rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:12px}
+.button:hover{background:var(--glow)}
+.fine{margin-top:1rem;font-size:.98rem;color:#c4dcf7;max-width:30em}
+
+/* demo: keypad overlaps the monitor the way the padlock does in the logo */
+.demo{position:relative;padding-bottom:1rem}
+.monitor{width:90%}
+.screen{position:relative;aspect-ratio:16/10.4;border:solid #e6ebf2;border-width:10px 10px 22px;border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 100% 118%,#0b4fae 0 60%,transparent 60.3%),
+    radial-gradient(90% 75% at 10% 112%,#1268cc 0 65%,transparent 65.3%),
+    linear-gradient(#1592ef,#3fb4fb);
+  box-shadow:0 0 0 4px #03152f;transition:box-shadow .25s}
+.locked .screen{box-shadow:0 0 0 4px #03152f,0 0 0 7px var(--glow),0 0 46px var(--glow)}
+.stand{width:24%;height:44px;margin:4px auto 0;background:linear-gradient(90deg,transparent 22%,#aab5c4 22% 78%,transparent 78%) top/100% 34px no-repeat,linear-gradient(#e6ebf2,#e6ebf2) bottom/100% 10px no-repeat}
+.desk-icon{position:absolute;left:4%;top:6%;width:86px;background:none;border:0;border-radius:8px;padding:6px 2px;color:#fff;font:600 .88rem Figtree,sans-serif;text-shadow:0 1px 3px #03265c;cursor:pointer}
+.desk-icon:hover{background:#ffffff38}
+.desk-icon img{display:block;margin:0 auto 4px}
+.win{position:absolute;background:#fff;color:var(--ink);border-radius:7px;overflow:hidden;box-shadow:0 6px 18px #03265c66;font-size:.88rem}
+.win-title{display:block;background:#dfe7f1;padding:.28rem .7rem;font-weight:600}
+.copy{left:27%;top:8%;width:52%}
+.win-body{padding:.7rem}
+.track{height:9px;background:#dfe7f1;border-radius:5px;overflow:hidden;margin-bottom:.35rem}
+.fill{height:100%;width:100%;background:#1583e6;transform-origin:left;transform:scaleX(.28)}
+.note{left:12%;top:47%;width:44%}
+.note textarea{display:block;width:100%;height:5.4em;border:0;resize:none;padding:.55rem .7rem;font:inherit;color:inherit;background:#fff}
+.note textarea:focus-visible{outline-offset:-3px}
+.locked .screen,.locked .screen *{cursor:not-allowed}
+.keypad{position:absolute;right:0;bottom:3.6rem;width:min(224px,44%);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:11px;border-radius:16px;
+  background:linear-gradient(#f5f7fa,#b9c4d2);box-shadow:0 0 0 4px #03152f,0 14px 30px #03152f80}
+.keypad button,.keypad span{display:grid;place-items:center;min-width:0;min-height:42px;padding:0;border:0;border-radius:7px;background:#173158;color:#fff;font:600 1.05rem Figtree,sans-serif;box-shadow:0 3px 0 #061a38}
+.keypad button{cursor:pointer}
+.keypad button:hover{background:#22487f}
+.keypad button:active,.keypad .down{transform:translateY(3px);box-shadow:none;background:var(--blue)}
+.keypad .tall{grid-row:span 2;grid-column:4}
+.keypad .wide{grid-column:span 2}
+.keypad span{color:#8fa6c6}
+.keypad .enter{font-size:.8rem}
+.locked .keypad .enter{background:#0b6fd0}
+.status{margin-top:1.1rem;max-width:calc(100% - 250px);min-height:3.2em;font-weight:600;color:#fff}
+
+/* uses */
+.uses{padding-block:5.5rem}
+.uses dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.2rem}
+dt{font-weight:700;font-size:1.2rem;margin-bottom:.35rem}
+
+/* install */
+.install{background:var(--ice);padding-block:5.5rem}
+.install ol{list-style:none;padding:0;margin-top:2.5rem;counter-reset:s;display:grid;gap:2.4rem}
+.install li{counter-increment:s;display:grid;grid-template-columns:3.4rem minmax(0,44rem);column-gap:1.5rem}
+.install li>*{grid-column:2;margin-top:.5rem}
+.install li>h3{margin-top:.55rem}
+.install li::before{content:counter(s);grid-row:1;width:3.1rem;height:3.1rem;display:grid;place-items:center;border-radius:9px;background:#173158;color:#fff;font-weight:700;font-size:1.3rem;box-shadow:0 4px 0 #061a38}
+.cmd{display:flex;align-items:center;gap:.75rem;background:var(--navy);color:#fff;border-radius:8px;padding:.6rem .6rem .6rem 1rem;margin-top:.6rem}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;background:none;padding:0}
+code{font-size:.92em;background:#dfe9f5;border-radius:4px;padding:.1em .35em}
+.copy-btn{flex:none;min-width:4.6rem;font:600 .92rem Figtree,sans-serif;border:0;border-radius:6px;padding:.5rem .8rem;background:var(--silver);color:var(--navy);cursor:pointer}
+.copy-btn:hover{background:#fff}
+summary{cursor:pointer;font-weight:600}
+
+/* limits */
+.limits{display:grid;grid-template-columns:5fr 6fr;gap:2rem 4rem;padding-block:5.5rem}
+.limits p{margin-top:1.1rem;font-size:1.15rem;max-width:30em}
+.limits ul{padding-left:1.2rem;display:grid;gap:.75rem;align-content:start}
+.limits li::marker{color:#1583e6}
+
+/* help */
+.help{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem;padding-bottom:5.5rem}
+.help details{border-bottom:1px solid #c9d7e8;padding-block:.95rem}
+.help summary{font-size:1.1rem}
+.help details p{margin-top:.6rem}
+.report{margin-top:1.6rem}
+
+footer{background:var(--navy);color:#dcebfd;padding-block:2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
+footer a{color:#fff;margin-right:1.4rem}
+
+@media(max-width:940px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:2.75rem;padding-top:1.5rem}
+  .uses dl,.limits,.help{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  .uses,.install,.limits{padding-block:3.75rem}
+}
+@media(max-width:560px){
+  .monitor{width:100%}
+  .screen{aspect-ratio:auto;height:290px}
+  .stand{display:none}
+  .status{max-width:none}
+  .keypad{position:relative;right:auto;bottom:auto;width:230px;margin:-46px 0 0 auto}
+  .copy{left:34%;width:61%}
+  .note{left:5%;top:45%;width:72%}
+  .note textarea{height:4em}
+  .install li{grid-template-columns:2.6rem minmax(0,1fr);column-gap:1rem}
+  .install li::before{width:2.5rem;height:2.5rem;font-size:1.1rem}
+  .install li>h3{margin-top:.35rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

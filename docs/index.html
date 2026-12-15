@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearLock: lock your input, not your view</title>
+<meta name="description" content="ClearLock turns off your keyboard, mouse and touchscreen while your Linux desktop stays visible. Unlock with a four-digit keypad PIN.">
+<meta property="og:title" content="ClearLock: lock your input, not your view">
+<meta property="og:description" content="Turn off your keyboard, mouse and touchscreen while your Linux desktop stays visible.">
+<meta name="theme-color" content="#0a3f8f">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="preview-note" id="preview-note" hidden>Preview: the download and GitHub links start working once this page is on GitHub Pages, or when you fill in site-settings.js.</p>
+
+<div class="hero">
+  <header class="bar wrap">
+    <a class="brand" href="#main"><img src="assets/clearlock-icon.png" alt="" width="43" height="40"><span>Clear<b>Lock</b></span></a>
+    <nav aria-label="Main">
+      <a href="#install">Install</a>
+      <a href="#limits">Know the limits</a>
+      <a href="#help">Help</a>
+      <a data-link="repo" href="https://github.com">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap hero-grid">
+    <div class="pitch">
+      <h1>Lock your input. Not your view.</h1>
+      <p class="lead">ClearLock turns off your keyboard, mouse and touchscreen while everything on your Linux desktop stays visible and keeps running.</p>
+      <a class="button" data-link="download" href="#install">Download ClearLock <span data-text="version">1.4</span></a>
+      <p class="fine">Free .deb package for Kubuntu and KDE Plasma. You need a keyboard with a number pad.</p>
+    </div>
+
+    <section class="demo" id="demo" aria-label="Try ClearLock">
+      <div class="monitor">
+        <div class="screen" id="screen">
+          <button class="desk-icon" id="lock-btn" type="button"><img src="assets/clearlock-icon.png" alt="" width="60" height="56"><span>ClearLock</span></button>
+          <div class="win copy">
+            <div class="win-title">Copying photos</div>
+            <div class="win-body">
+              <div class="track"><div class="fill" id="fill"></div></div>
+              <span id="count">412 of 1,480 files</span>
+            </div>
+          </div>
+          <div class="win note">
+            <label class="win-title" for="note">Notes</label>
+            <textarea id="note" spellcheck="false" autocomplete="off">Type in here, then lock it and try again.</textarea>
+          </div>
+        </div>
+        <div class="stand"></div>
+      </div>
+      <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span class="tall" aria-hidden="true">+</span>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="tall enter" data-k="E">Enter</button>
+        <button type="button" class="wide" data-k="0">0</button><button type="button" data-k="." aria-label="Decimal, removes the last digit">.</button>
+      </div>
+      <p class="status" id="status" role="status">Try it: click the ClearLock icon on this desktop.</p>
+    </section>
+  </main>
+</div>
+
+<section class="wrap uses">
+  <h2>For when you want to look, not touch</h2>
+  <dl>
+    <div><dt>Wiping down the keyboard</dt><dd>Clean the keys and screen without typing nonsense into whatever is open.</dd></div>
+    <div><dt>Curious kids and cats</dt><dd>Leave a video playing and let small hands or paws press what they like.</dd></div>
+    <div><dt>Long jobs</dt><dd>Keep an eye on a copy, render or print without a stray bump interrupting it.</dd></div>
+  </dl>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>Install ClearLock</h2>
+    <ol>
+      <li>
+        <h3>Download and open the package</h3>
+        <p><a data-link="download" href="#install">Download the .deb file</a>, double-click it to open it in Discover, and choose Install.</p>
+        <details><summary>Use the terminal instead</summary>
+          <p>Run this in the folder that holds the download:</p>
+          <div class="cmd"><code>sudo apt install ./<span data-text="packageFile">clearlock_1.4-1_all.deb</span></code><button type="button" class="copy-btn">Copy</button></div>
+        </details>
+      </li>
+      <li>
+        <h3>Choose your PIN</h3>
+        <p>Open <strong>ClearLock PIN Setup</strong> from the application menu. Enter your password if asked, then type a four-digit PIN twice. ClearLock won’t lock until you have done this.</p>
+      </li>
+      <li>
+        <h3>Do a 60-second test</h3>
+        <p>Save your work first. This command locks your input and releases it after 60 seconds, even if the PIN doesn’t work on your keyboard.</p>
+        <div class="cmd"><code>sudo /usr/bin/python3 -I /usr/libexec/clearlock/neon_input_lock.py --timeout 60</code><button type="button" class="copy-btn">Copy</button></div>
+      </li>
+      <li>
+        <h3>Lock and unlock</h3>
+        <p>Click the ClearLock icon on your desktop to lock. To unlock, type your PIN on the number pad and press the number pad’s Enter key. The decimal key removes the last digit.</p>
+        <p>After the test, ClearLock has no time limit. It stays locked until the PIN is entered.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap limits" id="limits">
+  <div>
+    <h2>It stops accidents, not intruders</h2>
+    <p>ClearLock is not a security lock. When you need to protect your computer from someone, use KDE’s normal screen lock.</p>
+  </div>
+  <ul>
+    <li>Anyone nearby can still see your screen.</li>
+    <li>Remote access, or a device plugged in after locking, may still work.</li>
+    <li>A four-digit PIN can be guessed, and wrong tries are not limited.</li>
+    <li>If the number pad is unplugged while locked, you may not be able to unlock normally.</li>
+    <li>It has not had an independent security audit.</li>
+  </ul>
+</section>
+
+<section class="wrap help" id="help">
+  <h2>Help</h2>
+  <div>
+    <details><summary>Will it work on my computer?</summary>
+      <p>ClearLock is made for KDE Plasma on Wayland, and version 1.3 was tested on Kubuntu. Other desktops and Linux versions may work but are untested. It will not lock if it can’t find a number pad Enter key.</p></details>
+    <details><summary>Nothing happens when I click the icon</summary>
+      <p>Make sure you have set a PIN with ClearLock PIN Setup. If it still won’t lock, open a terminal and run <code>clearlock</code> to see the reason.</p></details>
+    <details><summary>There is no icon on my desktop</summary>
+      <p>Log out and back in, or run <code>clearlock-desktop-icon</code> in a terminal. You can also start ClearLock from the application menu.</p></details>
+    <details><summary>How do I change my PIN?</summary>
+      <p>Open ClearLock PIN Setup again and choose a new one. The PIN is shared by everyone who uses the computer.</p></details>
+    <details><summary>How do I remove ClearLock?</summary>
+      <div class="cmd"><code>sudo apt remove clearlock</code><button type="button" class="copy-btn">Copy</button></div>
+      <p>Your saved PIN and desktop icon stay behind. You can delete the icon yourself; the PIN is in <code>/etc/neon-input-lock/pin.json</code>.</p></details>
+    <p class="report">Found a problem? <a data-link="issues" href="https://github.com">Report it on GitHub</a><span id="email-wrap" hidden> or email <a id="email"></a></span>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Shawn Clarady. Free software under the GPL-3.0 license, with no warranty.</p>
+    <p><a data-link="repo" href="https://github.com">Source code</a> <a data-link="releases" href="https://github.com">All versions</a> <a id="donate" hidden>Donate</a></p>
+  </div>
+</footer>
+<script src="site-settings.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
