@@ -30,7 +30,7 @@
     <div class="pitch">
       <h1>Lock your input. Not your view.</h1>
       <p class="lead">ClearLock turns off your keyboard, mouse and touchscreen while everything on your Linux desktop stays visible and keeps running.</p>
-      <a class="button" data-link="download" href="#install">Download ClearLock <span data-text="version">1.4</span></a>
+      <a class="button" data-link="download" href="#install">Download ClearLock <span data-text="version">1.5</span></a>
       <p class="fine">.deb package for debian based linux distros (Wayland and x11). <b style="font-size: 24px;">You need a keyboard with a number pad.</b></p>
     </div>
 
@@ -81,7 +81,7 @@
         <p><a data-link="download" href="#install">Download the .deb file</a>, double-click it to open it in Discover, and choose Install.</p>
         <details><summary>Use the terminal instead</summary>
           <p>Run this in the folder that holds the download:</p>
-          <div class="cmd"><code>sudo apt install ./<span data-text="packageFile">clearlock_1.4-1_all.deb</span></code><button type="button" class="copy-btn">Copy</button></div>
+          <div class="cmd"><code>sudo apt install ./<span data-text="packageFile">clearlock_1.5-1_all.deb</span></code><button type="button" class="copy-btn">Copy</button></div>
         </details>
       </li>
       <li>
@@ -95,7 +95,8 @@
       </li>
       <li>
         <h3>Lock and unlock</h3>
-        <p>Click the ClearLock icon on your desktop to lock. To unlock, type your PIN on the number pad and press the number pad’s Enter key. The decimal key removes the last digit.</p>
+        <p>Click the ClearLock icon on your desktop to lock. The first time, ClearLock offers to set up a keyboard shortcut: <strong>Super (Windows key) + Shift + L</strong>. You can accept it, choose another or skip it.</p>
+        <p>To unlock, type your PIN on the number pad and press the number pad’s Enter key. The decimal key removes the last digit.</p>
         <p>After the test, ClearLock has no time limit. It stays locked until the PIN is entered.</p>
       </li>
     </ol>
@@ -125,11 +126,13 @@
       <p>Make sure you have set a PIN with ClearLock PIN Setup. If it still won’t lock, open a terminal and run <code>clearlock</code> to see the reason.</p></details>
     <details><summary>There is no icon on my desktop</summary>
       <p>Log out and back in, or run <code>clearlock-desktop-icon</code> in a terminal. You can also start ClearLock from the application menu.</p></details>
+    <details><summary>How do I change the keyboard shortcut?</summary>
+      <p>Open <strong>ClearLock Keyboard Shortcut</strong> from the application menu to choose, change or remove it. The suggested shortcut is Super (Windows key) + Shift + L. It can be set up for you on KDE Plasma, Cinnamon, GNOME and XFCE; on other desktops ClearLock shows you how to add it.</p></details>
     <details><summary>How do I change my PIN?</summary>
       <p>Open ClearLock PIN Setup again and choose a new one. The PIN is shared by everyone who uses the computer.</p></details>
     <details><summary>How do I remove ClearLock?</summary>
       <div class="cmd"><code>sudo apt remove clearlock</code><button type="button" class="copy-btn">Copy</button></div>
-      <p>Your saved PIN and desktop icon stay behind. You can delete the icon yourself; the PIN is in <code>/etc/neon-input-lock/pin.json</code>.</p></details>
+      <p>If you use the keyboard shortcut, remove it first with ClearLock Keyboard Shortcut. Your saved PIN and desktop icon stay behind. You can delete the icon yourself; the PIN is in <code>/etc/neon-input-lock/pin.json</code>.</p></details>
     <p class="report">Found a problem? <a data-link="issues" href="https://github.com">Report it on GitHub</a><span id="email-wrap" hidden> or email <a id="email"></a></span>.</p>
   </div>
 </section>

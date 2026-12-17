@@ -1,5 +1,4 @@
-[ClearLock-1.4-README.md](https://github.com/user-attachments/files/36397594/ClearLock-1.4-README.md)
-# ClearLock 1.4
+# ClearLock 1.5
 
 **Lock your input. Not your view.**
 
@@ -12,10 +11,10 @@ ClearLock temporarily grabs supported local keyboard, mouse and touchscreen devi
 From the directory containing the package:
 
 ```sh
-sudo apt install ./clearlock_1.4-1_all.deb
+sudo apt install ./clearlock_1.5-1_all.deb
 ```
 
-Requires Python 3, python3-evdev, sudo, Konsole (PIN setup), xdg-user-dirs and a physical numeric keypad. APT installs dependencies. Existing PINs are retained. Members of the sudo group can activate the fixed root-owned script without a password.
+Requires Python 3, python3-evdev, sudo, Konsole (PIN setup), xdg-user-dirs, PyQt (shortcut window) and a physical numeric keypad. APT installs dependencies. Existing PINs are retained. Members of the sudo group can activate the fixed root-owned script without a password.
 
 ## Set up and use
 
@@ -33,6 +32,14 @@ sudo /usr/bin/python3 -I /usr/libexec/clearlock/neon_input_lock.py --timeout 60
 
 Use the numeric keypad to enter the PIN, then keypad Enter. Keypad decimal removes the last digit. The test releases input after 60 seconds. For normal operation, use the ClearLock desktop icon, application menu or `clearlock` command. Normal activation has no automatic timeout. The desktop stays visible; keyboard LEDs are preserved on a best-effort basis.
 
+## Keyboard shortcut
+
+The first time you open ClearLock it offers to set up **Super (Windows key) + Shift + L** as the shortcut that activates it. You can accept it, choose another, or skip it. ClearLock checks that the keys are not already in use, then locks as usual once you answer.
+
+To change or remove the shortcut later, open **ClearLock Keyboard Shortcut** from the application menu, or run `clearlock-shortcut`. The shortcut only locks: unlock with your PIN on the number pad, then keypad Enter.
+
+Automatic setup supports KDE Plasma, Cinnamon, GNOME and XFCE. On other desktops ClearLock shows how to add the shortcut yourself, using the command `/usr/bin/clearlock`.
+
 ## Troubleshooting
 
 If the desktop shortcut is absent, log out and back in, or run `clearlock-desktop-icon` as your regular user. Existing shortcuts are not overwritten. KDE autostart recreates a missing shortcut; disable ClearLock Desktop Shortcut Setup in Autostart to prevent this. If an old manually installed shortcut uses another command or icon, update it manually. If activation fails, run `clearlock` in a terminal to see errors. Use the safety timeout when testing new hardware. Do not rely on the utility if any input device remains active.
@@ -43,7 +50,7 @@ If the desktop shortcut is absent, log out and back in, or run `clearlock-deskto
 sudo apt remove clearlock
 ```
 
-`sudo apt purge clearlock` removes packaged configuration, but the PIN and user desktop shortcuts remain. Remove those manually if desired. The PIN at `/etc/neon-input-lock/pin.json` may also be shared with an earlier manual installation.
+`sudo apt purge clearlock` removes packaged configuration, but the PIN, desktop icons and keyboard shortcut remain. Remove the keyboard shortcut with ClearLock Keyboard Shortcut before uninstalling, and the others manually if desired. The PIN at `/etc/neon-input-lock/pin.json` may also be shared with an earlier manual installation.
 
 ## Security limitations
 
@@ -51,7 +58,7 @@ This is not a secure session locker. Screen contents remain visible; remote inpu
 
 ## Build from source
 
-On Debian/Ubuntu with `dpkg-deb` installed, run `./build.sh`. The complete package source tree is in `package/`. The build uses no network. The bundled quick-start PDF is the original 1.3 guide; use the 1.4 install command above and these security notes in preference to the older guide.
+On Debian/Ubuntu with `dpkg-deb` installed, run `./build.sh`. The complete package source tree is in `package/`. The build uses no network. The bundled quick-start PDF is the original 1.3 guide; use the 1.5 install command above and these security notes in preference to the older guide.
 
 ## License and support
 
